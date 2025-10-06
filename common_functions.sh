@@ -273,8 +273,8 @@ function create_cluster_nodes_in_lan_subnet() {
         else
             echo "Creating container $CONTAINER_NAME"
 
-            docker run -it -d --rm --name "$CONTAINER_NAME" -m 4g \
-            --cap-add=SYS_PTRACE --privileged \
+            docker run -it -d --rm --name "$CONTAINER_NAME" -m 8g \
+            --cap-add=SYS_PTRACE --cap-add=NET_RAW --cap-add=NET_ADMIN --privileged \
             --network $DOCKER_NETWORK \
             -v /boot:/boot -v /lib/modules:/lib/modules -v $(pwd):/root \
             --hostname "$CONTAINER_NAME" \

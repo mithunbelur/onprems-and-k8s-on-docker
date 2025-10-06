@@ -19,13 +19,17 @@ RUN apk add --no-cache \
     sudo \
     tcpdump \
     iproute2 \
-    iputils
+    iputils \
+    net-snmp \
+    net-snmp-tools
 
 # Copy the built Go app
 COPY --from=builder /app/server .
+COPY --from=builder /app/snmpd.conf .
+COPY --from=builder /app/start.sh .
 
 # Expose HTTP and UDP ports
 EXPOSE 8080 9090/udp
 
 # Default command
-CMD ["./server"]
+CMD ["./start.sh"]

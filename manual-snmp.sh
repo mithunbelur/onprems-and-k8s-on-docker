@@ -1,0 +1,9 @@
+docker exec -it c4a1 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c3a1 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c2c1 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c2b1 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c2a1 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c1b2 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c1b1 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c1a2 /usr/sbin/snmpd -Lo -C -c snmpd.conf
+docker exec -it c1a1 /usr/sbin/snmpd -Lo -C -c snmpd.conf

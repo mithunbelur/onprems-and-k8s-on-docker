@@ -1,0 +1,22 @@
+# Setup local-path provisioner for gateway installation
+kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/master/deploy/local-path-storage.yaml
+
+helm install trafficdirector oci://us-central1-docker.pkg.dev/opsramp-registry/gateway-cluster-charts/traffic-director --version 0.0.1 --namespace opsramp-sdn --create-namespace --set trafficDirector.env.DEV_SETUP=true --set trafficDirectorController.image.repository=us-central1-docker.pkg.dev/opsramp-registry/gateway-cluster-images/trafficdirector-controller --set trafficDirector.image.repository=us-central1-docker.pkg.dev/opsramp-registry/gateway-cluster-images/trafficdirector --set trafficDirectorController.image.tag=latest --set trafficDirector.image.tag=latest --set trafficDirectorController.programAwsRouteTable=false
+
+python3 ./route-updater.py
+
+cloud-lb-1 : helm install nextgen-gw /home/ubuntu/Downloads/nextgen-gw --set opsramp_cloud_native="enable" --set vprobe.reginfo.API_SERVER="uat.opsramp.com" --set vprobe.reginfo.ACTIVATION_KEY="d3cfe33b-92ad-4257-8877-49d1660b0feb" --set storageClassName="local-path" --set global.storageClass="local-path" --set trafficDirectorMode=enable -n ns1 --create-namespace
+
+cloud-lb-2 : helm install nextgen-gw /home/ubuntu/Downloads/nextgen-gw --set opsramp_cloud_native="enable" --set vprobe.reginfo.API_SERVER="uat.opsramp.com" --set vprobe.reginfo.ACTIVATION_KEY="778c1b83-860b-4879-8d90-b18b85a72471" --set storageClassName="local-path" --set global.storageClass="local-path" --set trafficDirectorMode=enable -n ns2 --create-namespace
+
+./manual-snmp.sh
+
+kubectl apply -f demo/td.yaml
+kubectl apply -f demo/gs-ns1.yaml
+kubectl apply -f demo/gs-ns2.yaml
+
+docker exec -it c1a1 bash
+snmptrap -v 2c -c 'public' 169.254.1.5 '' .1.3.6.1.6.3.1.1.5.1 .1.3.6.1.6.3.1.1.5.1 i 0
+
+docker exec -it c2a1 bash
+snmptrap -v 2c -c 'public' 169.254.1.5 '' .1.3.6.1.6.3.1.1.5.2 .1.3.6.1.6.3.1.1.5.2 i 0 (edited) 

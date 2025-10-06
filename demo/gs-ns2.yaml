@@ -1,0 +1,10 @@
+apiVersion: gateway.sdn.opsramp.com/v1
+kind: GatewaySubnet
+metadata:
+  name: gatewaysubnet
+  namespace: ns2
+spec:
+  subnets:
+    - 192.168.21.0/24
+    - 192.168.22.0/24
+    - 192.168.23.0/24
