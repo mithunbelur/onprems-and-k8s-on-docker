@@ -33,6 +33,12 @@ chmod 700 get_helm.sh
 ./get_helm.sh
 rm get_helm.sh
 
+sudo echo "fs.inotify.max_user_watches=524288" >> /etc/sysctl.conf
+sudo echo "fs.inotify.max_user_instances=524288" >> /etc/sysctl.conf
+sudo echo "fs.inotify.max_queued_events=1024000" >> /etc/sysctl.conf
+
+sudo sysctl --system
+
 #Build Images for containers
 docker build -t localhost/kubeadm-fedora:v1.0 -f Dockerfile.fedora .
 #docker build -t localhost/client-device:v1.0 -f Dockerfile.ubuntu .
